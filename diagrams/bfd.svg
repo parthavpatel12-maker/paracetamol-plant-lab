@@ -1,0 +1,112 @@
+<svg role="img" aria-labelledby="bfd-t" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 520" font-family="Helvetica, Arial, sans-serif"><title id="bfd-t">Block flow diagram: make the drug, collect, dissolve and clean, grow crystals again, separate and dry</title>
+  <defs>
+    <marker id="ba" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="bag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/>
+    </marker>
+    <style>
+#bfd .blk{stroke:#333;stroke-width:1.6;rx:10}
+#bfd .r{fill:#fde3cf}
+#bfd .c{fill:#d7ecf8}
+#bfd .f{fill:#dff2e7}
+#bfd .s{fill:#f2f2f2}
+#bfd .t{font-size:16px;font-weight:bold;fill:#222;text-anchor:middle}
+#bfd .st{font-size:13px;fill:#444;text-anchor:middle}
+#bfd .ln{stroke:#333;stroke-width:2;fill:none;marker-end:url(#ba)}
+#bfd .lg{stroke:#8a8a8a;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#bag)}
+#bfd .lab{font-size:13px;fill:#333}
+#bfd .lg2{font-size:13px;fill:#777}
+#bfd .sec{font-size:14px;fill:#666;font-weight:bold;letter-spacing:1px}
+    </style>
+  </defs>
+
+  <text x="20" y="28" class="sec">SECTION 100 · MAKE IT</text>
+  <text x="560" y="28" class="sec">SECTION 200 · PURIFY &amp; FINISH IT</text>
+
+  <!-- feeds -->
+  <rect x="20" y="150" width="150" height="120" class="blk s"/>
+  <text x="95" y="185" class="t">Raw materials</text>
+  <text x="95" y="208" class="st">p-aminophenol 300 kg</text>
+  <text x="95" y="226" class="st">acetic anhydride 309 kg</text>
+  <text x="95" y="244" class="st">water 900 kg</text>
+
+  <!-- reaction -->
+  <rect x="220" y="140" width="170" height="140" class="blk r"/>
+  <text x="305" y="178" class="t">1 · Make the drug</text>
+  <text x="305" y="202" class="st">R-101, 90 °C, water</text>
+  <text x="305" y="220" class="st">Ac₂O added over 90 min</text>
+  <text x="305" y="238" class="st">jacket removes heat</text>
+  <text x="305" y="256" class="st">(~220 MJ per batch)</text>
+
+  <!-- crude isolation -->
+  <rect x="440" y="140" width="170" height="140" class="blk r"/>
+  <text x="525" y="178" class="t">2 · Collect wet</text>
+  <text x="525" y="198" class="t">crystals</text>
+  <text x="525" y="222" class="st">cool R-101 to 20 °C,</text>
+  <text x="525" y="240" class="st">crude crystals form,</text>
+  <text x="525" y="258" class="st">centrifuge F-101</text>
+
+  <!-- dissolve + carbon -->
+  <rect x="660" y="140" width="170" height="140" class="blk c"/>
+  <text x="745" y="178" class="t">3 · Dissolve &amp;</text>
+  <text x="745" y="198" class="t">clean</text>
+  <text x="745" y="222" class="st">water at 50 °C, T-201</text>
+  <text x="745" y="240" class="st">activated carbon,</text>
+  <text x="745" y="258" class="st">polish filter F-202</text>
+
+  <!-- crystallize -->
+  <rect x="880" y="140" width="170" height="140" class="blk c"/>
+  <text x="965" y="178" class="t">4 · Grow crystals</text>
+  <text x="965" y="198" class="t">again</text>
+  <text x="965" y="222" class="st">CR-201, 50 → 20 °C</text>
+  <text x="965" y="240" class="st">seeded; 3 h cooling</text>
+  <text x="965" y="258" class="st">+ 30 min hold</text>
+
+  <!-- finish -->
+  <rect x="1100" y="140" width="190" height="140" class="blk f"/>
+  <text x="1195" y="178" class="t">5 · Separate &amp;</text>
+  <text x="1195" y="198" class="t">dry</text>
+  <text x="1195" y="222" class="st">centrifuge F-201</text>
+  <text x="1195" y="240" class="st">dryer D-201, mill M-201</text>
+  <text x="1195" y="258" class="st">→ dry paracetamol powder</text>
+
+  <!-- main arrows -->
+  <path d="M170,210 H218" class="ln"/>
+  <path d="M390,210 H438" class="ln"/>
+  <path d="M610,210 H658" class="ln"/>
+  <path d="M830,210 H878" class="ln"/>
+  <path d="M1050,210 H1098" class="ln"/>
+  <path d="M1195,280 V340" class="ln"/>
+  <text x="1205" y="360" class="lab" font-weight="bold">Product ≈ 1 t/day</text>
+
+  <!-- side streams -->
+  <path d="M525,280 V380" class="lg"/>
+  <text x="525" y="400" class="lg2" text-anchor="middle">Mother liquor 1</text>
+  <text x="525" y="417" class="lg2" text-anchor="middle">(water + acetic acid)</text>
+  <text x="525" y="434" class="lg2" text-anchor="middle">→ acetic acid recovery</text>
+
+  <path d="M700,280 V380" class="lg"/>
+  <text x="700" y="400" class="lg2" text-anchor="middle">Spent carbon</text>
+  <text x="700" y="417" class="lg2" text-anchor="middle">(holds coloured impurities)</text>
+
+  <!-- ML2 recycle loop -->
+  <path d="M1150,280 V310 Q1150,320 1140,320 H800 Q790,320 790,310 V284" class="lg" />
+  <text x="970" y="312" class="lg2" text-anchor="middle">Mother liquor 2 recycled (90%)</text>
+  <path d="M1000,320 V380" class="lg"/>
+  <text x="1000" y="400" class="lg2" text-anchor="middle">10% purge → waste treatment</text>
+
+  <path d="M1255,140 V90" class="lg"/>
+  <text x="1255" y="80" class="lg2" text-anchor="middle">Water vapour</text>
+
+  <!-- legend -->
+  <rect x="20" y="470" width="22" height="14" class="r" stroke="#333"/>
+  <text x="50" y="482" class="lab">chemistry (reactor)</text>
+  <rect x="210" y="470" width="22" height="14" class="c" stroke="#333"/>
+  <text x="240" y="482" class="lab">purification (crystallizer)</text>
+  <rect x="430" y="470" width="22" height="14" class="f" stroke="#333"/>
+  <text x="460" y="482" class="lab">solids handling</text>
+  <path d="M600,477 H650" class="lg"/>
+  <text x="660" y="482" class="lab">side / waste / recycle stream</text>
+</svg>

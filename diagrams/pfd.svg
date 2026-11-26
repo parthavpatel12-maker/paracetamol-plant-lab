@@ -1,0 +1,240 @@
+<svg role="img" aria-labelledby="pfd-t" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 830" font-family="Helvetica, Arial, sans-serif"><title id="pfd-t">Process flow diagram of the paracetamol plant with 16 numbered streams</title>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <marker id="pab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0072b2"/></marker>
+    <marker id="par" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d55e00"/></marker>
+    <style>
+#pfd-host .eq{fill:#fff;stroke:#222;stroke-width:2}
+#pfd-host .jk{fill:none;stroke:#0072b2;stroke-width:2.5}
+#pfd-host .p{stroke:#222;stroke-width:2.2;fill:none;marker-end:url(#pa)}
+#pfd-host .cw{stroke:#0072b2;stroke-width:1.8;fill:none;stroke-dasharray:7 4;marker-end:url(#pab)}
+#pfd-host .hw{stroke:#d55e00;stroke-width:1.8;fill:none;stroke-dasharray:7 4;marker-end:url(#par)}
+#pfd-host .sig{stroke:#555;stroke-width:1.2;fill:none;stroke-dasharray:3 3}
+#pfd-host .tag{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-size:14px;font-weight:bold;fill:#111;text-anchor:middle}
+#pfd-host .nm{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-size:12px;fill:#444;text-anchor:middle}
+#pfd-host .sn{font-size:11px;font-weight:bold;fill:#fff;text-anchor:middle}
+#pfd-host .lab{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;font-size:12px;fill:#222}
+#pfd-host .ut{font-size:11px;fill:#0072b2}
+#pfd-host .uth{font-size:11px;fill:#d55e00}
+#pfd-host .ins{fill:#fff;stroke:#222;stroke-width:1.4}
+#pfd-host .it{font-size:9.5px;fill:#111;text-anchor:middle;font-weight:bold}
+#pfd-host .sec{font-size:14px;fill:#777;font-weight:bold;letter-spacing:1px}
+    </style>
+    <!-- stream number badge -->
+    <g id="pb"><rect x="-11" y="-9" width="22" height="18" rx="4" fill="#222"/></g>
+  </defs>
+
+  <text x="20" y="24" class="sec">SECTION 100 · REACTION &amp; CRUDE ISOLATION</text>
+  <text x="20" y="470" class="sec">SECTION 200 · PURIFICATION &amp; FINISHING</text>
+  <line x1="20" y1="445" x2="1540" y2="445" stroke="#ccc" stroke-dasharray="4 4"/>
+
+  <!-- ================= SECTION 100 ================= -->
+  <!-- TK-101 PAP hopper -->
+  <path d="M40,40 H120 V80 L90,105 H70 L40,80 Z" class="eq"/>
+  <text x="80" y="62" class="tag">TK-101</text>
+  <text x="80" y="125" class="nm">PAP solids hopper</text>
+
+  <!-- Process water -->
+  <text x="22" y="186" class="lab">Process water</text>
+
+  <!-- R-101 reactor -->
+  <rect x="320" y="170" width="140" height="200" rx="40" class="eq"/>
+  <path d="M312,210 V340 Q312,385 360,385 H420 Q468,385 468,340 V210" class="jk"/>
+  <rect x="375" y="132" width="30" height="20" class="eq"/>
+  <text x="390" y="147" class="it">M</text>
+  <line x1="390" y1="152" x2="390" y2="330" stroke="#222" stroke-width="2"/>
+  <path d="M362,330 H418 M362,322 V338 M418,322 V338" class="imp" stroke="#222" stroke-width="2.5" fill="none"/>
+  <text x="428" y="240" class="tag">R-101</text>
+  <text x="478" y="318" class="nm" style="text-anchor:start">Jacketed reactor</text>
+  <text x="478" y="334" class="nm" style="text-anchor:start">2.0 m³, 90 °C</text>
+  <text x="478" y="350" class="nm" style="text-anchor:start">glass-lined</text>
+
+  <!-- Stream 1 -->
+  <path d="M80,105 V115 H360 V168" class="p" data-s="1"/>
+  <rect x="199" y="106" width="22" height="18" rx="4" fill="#222"/><text x="210" y="119" class="sn">1</text>
+  <!-- Stream 2 -->
+  <path d="M22,195 H200 V140 H340 V168" class="p" data-s="2"/>
+  <rect x="109" y="186" width="22" height="18" rx="4" fill="#222"/><text x="120" y="199" class="sn">2</text>
+
+  <!-- TK-102 Ac2O + P-101 -->
+  <rect x="500" y="40" width="80" height="80" rx="14" class="eq"/>
+  <text x="540" y="78" class="tag">TK-102</text>
+  <text x="540" y="96" class="nm">Ac₂O</text>
+  <circle cx="540" cy="148" r="14" class="eq"/>
+  <path d="M533,140 L551,148 L533,156 Z" fill="#222"/>
+  <text x="575" y="152" class="nm" style="text-anchor:start">P-101</text>
+  <text x="575" y="166" class="nm" style="text-anchor:start">dosing pump</text>
+  <path d="M540,120 V134" stroke="#222" stroke-width="2.2"/>
+  <path d="M526,148 H440 V168" class="p" data-s="3"/>
+  <rect x="469" y="139" width="22" height="18" rx="4" fill="#222"/><text x="480" y="152" class="sn">3</text>
+  <!-- FIC-101 -->
+  <circle cx="480" cy="105" r="16" class="ins"/>
+  <text x="480" y="102" class="it">FIC</text><text x="480" y="113" class="it">101</text>
+  <path d="M480,121 V139" class="sig"/>
+  <text x="575" y="180" class="nm" style="text-anchor:start">(Ac₂O over 90 min)</text>
+
+  <!-- TIC-101 split range -->
+  <circle cx="250" cy="275" r="17" class="ins"/>
+  <text x="250" y="272" class="it">TIC</text><text x="250" y="283" class="it">101</text>
+  <path d="M267,275 H320" class="sig"/>
+  <text x="275" y="268" class="lab" font-size="10">TE</text>
+  <path d="M250,292 V318 M250,292 L232,350 M250,292 L268,350" class="sig"/>
+  <!-- CW and HW supply -->
+  <path d="M150,355 H226" data-u="R" class="cw"/>
+  <path d="M236,355 H312" data-u="R" class="cw"/>
+  <path d="M226,349 L236,361 M226,361 L236,349 M226,349 V361 M236,349 V361" stroke="#0072b2" stroke-width="1.5" fill="none"/>
+  <text x="150" y="348" class="ut">CW 30 °C</text>
+  <path d="M150,325 H262" data-u="R" class="hw"/>
+  <path d="M272,325 H312" data-u="R" class="hw"/>
+  <path d="M262,319 L272,331 M262,331 L272,319 M262,319 V331 M272,319 V331" stroke="#d55e00" stroke-width="1.5" fill="none"/>
+  <text x="150" y="318" class="uth">Hot water 105 °C</text>
+  <text x="150" y="385" class="lab" font-size="11">split-range: one valve cools,</text>
+  <text x="150" y="399" class="lab" font-size="11">the other heats</text>
+  <!-- jacket return -->
+  <path d="M468,215 H520 V250 H550" data-u="R" class="cw"/>
+  <text x="510" y="268" class="ut">jacket return</text>
+
+  <!-- Stream 4 to F-101 -->
+  <path d="M390,385 V435 H570 V321 H598" class="p" data-s="4"/>
+  <rect x="509" y="426" width="22" height="18" rx="4" fill="#222"/><text x="520" y="439" class="sn">4</text>
+  <text x="400" y="455" class="lab" font-size="11">slurry at 20 °C (after cool-down in R-101)</text>
+
+  <!-- F-101 centrifuge -->
+  <rect x="600" y="290" width="80" height="62" rx="6" class="eq"/>
+  <path d="M612,300 V342 H668 V300" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  <text x="640" y="326" class="tag">F-101</text>
+  <text x="640" y="280" class="nm">Crude centrifuge</text>
+
+  <!-- Stream 5 ML1 -->
+  <path d="M680,321 H860" class="p" data-s="5"/>
+  <rect x="759" y="312" width="22" height="18" rx="4" fill="#222"/><text x="770" y="325" class="sn">5</text>
+  <rect x="862" y="296" width="190" height="50" rx="6" fill="#f4f4f4" stroke="#888"/>
+  <text x="957" y="317" class="nm">Mother liquor 1</text>
+  <text x="957" y="333" class="nm">→ acetic acid recovery / WWT</text>
+
+  <!-- Stream 6 crude cake to T-201 (long drop to section 200) -->
+  <path d="M650,352 V495 H330 V528" class="p" data-s="6"/>
+  <rect x="639" y="391" width="22" height="18" rx="4" fill="#222"/><text x="650" y="404" class="sn">6</text>
+  <text x="662" y="404" class="lab" font-size="11" text-anchor="start">crude wet cake</text>
+
+  <!-- ================= SECTION 200 ================= -->
+  <!-- T-201 dissolver -->
+  <rect x="240" y="530" width="120" height="150" rx="30" class="eq"/>
+  <path d="M232,565 V650 Q232,690 270,690 H330 Q368,690 368,650 V565" class="jk" style="stroke:#d55e00"/>
+  <line x1="300" y1="505" x2="300" y2="650" stroke="#222" stroke-width="2"/>
+  <rect x="288" y="488" width="24" height="17" class="eq"/><text x="300" y="501" class="it">M</text>
+  <path d="M278,650 H322" class="imp" stroke="#222" stroke-width="2.5"/>
+  <text x="333" y="600" class="tag">T-201</text>
+  <text x="240" y="712" class="nm">Dissolver, 50 °C</text>
+
+  <!-- 7 fresh water and 8 carbon -->
+  <path d="M22,520 H200 V560 H238" class="p" data-s="7"/>
+  <text x="22" y="508" class="lab">Fresh make-up water</text>
+  <rect x="109" y="511" width="22" height="18" rx="4" fill="#222"/><text x="120" y="524" class="sn">7</text>
+  <path d="M22,600 H238" class="p" data-s="8"/>
+  <text x="22" y="590" class="lab">Activated carbon</text>
+  <rect x="109" y="591" width="22" height="18" rx="4" fill="#222"/><text x="120" y="604" class="sn">8</text>
+
+  <!-- 9 recycle ML2 into T-201 -->
+  <path d="M960,780 H180 V650 H238" class="p" data-s="9"/>
+  <rect x="589" y="771" width="22" height="18" rx="4" fill="#222"/><text x="600" y="784" class="sn">9</text>
+  <text x="620" y="772" class="lab" font-size="11">recycled mother liquor 2 (90%)</text>
+
+  <!-- T-201 to F-202 -->
+  <path d="M300,690 V730 H470 V620 H498" class="p" data-s="T"/>
+  <!-- F-202 polish filter -->
+  <rect x="500" y="590" width="70" height="60" class="eq"/>
+  <path d="M500,650 L570,590" stroke="#222" stroke-width="1.4"/>
+  <text x="535" y="580" class="tag">F-202</text>
+  <text x="495" y="672" class="nm" style="text-anchor:end">Carbon filter</text>
+  <!-- 11 spent carbon -->
+  <path d="M535,650 V745" class="p" data-s="11"/>
+  <rect x="524" y="691" width="22" height="18" rx="4" fill="#222"/><text x="535" y="704" class="sn">11</text>
+  <text x="545" y="742" class="lab" font-size="11" text-anchor="start">spent carbon</text>
+
+  <!-- 10 hot solution to CR-201 -->
+  <path d="M570,620 H640 V520 H780 V538" class="p" data-s="10"/>
+  <rect x="689" y="511" width="22" height="18" rx="4" fill="#222"/><text x="700" y="524" class="sn">10</text>
+  <text x="646" y="560" class="lab" font-size="11" text-anchor="start">clear</text><text x="646" y="574" class="lab" font-size="11" text-anchor="start">solution</text>
+
+  <!-- CR-201 crystallizer -->
+  <rect x="740" y="540" width="140" height="160" rx="36" class="eq"/>
+  <path d="M732,580 V660 Q732,708 780,708 H840 Q888,708 888,660 V580" class="jk"/>
+  <line x1="810" y1="505" x2="810" y2="670" stroke="#222" stroke-width="2"/>
+  <rect x="798" y="488" width="24" height="17" class="eq"/><text x="810" y="501" class="it">M</text>
+  <path d="M786,670 H834" class="imp" stroke="#222" stroke-width="2.5"/>
+  <text x="848" y="615" class="tag">CR-201</text>
+  <text x="810" y="742" class="nm">Cooling crystallizer ~21 m³</text>
+  <text x="810" y="757" class="nm">50 → 20 °C, seeded</text>
+  <!-- seeds -->
+  <path d="M860,480 V538" class="p" data-s="seed"/>
+  <text x="868" y="490" class="lab" font-size="11" text-anchor="start">seeds (0.5%)</text>
+  <!-- TIC-201 recipe -->
+  <circle cx="690" cy="640" r="17" class="ins"/>
+  <text x="690" y="637" class="it">TIC</text><text x="690" y="648" class="it">201</text>
+  <path d="M707,640 H740" class="sig"/>
+  <text x="590" y="702" class="lab" font-size="10.5">TIC-201 setpoint follows the</text>
+  <text x="590" y="715" class="lab" font-size="10.5">MATLAB-optimized recipe</text>
+  <path d="M900,580 H930" data-u="C" class="cw" style="marker-end:none"/>
+  <path d="M930,580 H888" data-u="C" class="cw"/>
+  <text x="900" y="572" class="ut">chilled water</text>
+
+  <!-- 12 slurry to F-201 -->
+  <path d="M810,708 V722 H990 V600 H1018" class="p" data-s="12"/>
+  <rect x="979" y="651" width="22" height="18" rx="4" fill="#222"/><text x="990" y="664" class="sn">12</text>
+
+  <!-- F-201 centrifuge -->
+  <rect x="1020" y="570" width="90" height="62" rx="6" class="eq"/>
+  <path d="M1032,580 V622 H1098 V580" stroke="#222" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+  <text x="1065" y="606" class="tag">F-201</text>
+  <text x="1065" y="560" class="nm">Product centrifuge + wash</text>
+
+  <!-- ML2 to TK-203 -->
+  <path d="M1065,632 V760 H1042" class="p" data-s="ML2"/>
+  <text x="1075" y="700" class="lab" font-size="11" text-anchor="start">mother liquor 2</text>
+  <!-- TK-203 -->
+  <rect x="962" y="752" width="78" height="44" rx="18" class="eq"/>
+  <text x="1001" y="779" class="tag">TK-203</text>
+  <!-- 13 purge -->
+  <path d="M1001,796 V822 H1180" class="p" data-s="13"/>
+  <rect x="1089" y="813" width="22" height="18" rx="4" fill="#222"/><text x="1100" y="826" class="sn">13</text>
+  <text x="1190" y="826" class="lab" font-size="11">10% purge → waste treatment</text>
+
+  <!-- 14 wet cake to dryer -->
+  <path d="M1110,600 H1188" class="p" data-s="14"/>
+  <rect x="1139" y="591" width="22" height="18" rx="4" fill="#222"/><text x="1150" y="604" class="sn">14</text>
+  <!-- D-201 dryer -->
+  <rect x="1190" y="572" width="150" height="56" rx="28" class="eq"/>
+  <text x="1265" y="605" class="tag">D-201</text>
+  <text x="1265" y="648" class="nm">Vacuum dryer, 60 °C</text>
+  <!-- 15 vapour -->
+  <path d="M1265,572 V500" class="p" data-s="15"/>
+  <rect x="1254" y="526" width="22" height="18" rx="4" fill="#222"/><text x="1265" y="539" class="sn">15</text>
+  <text x="1275" y="496" class="lab" font-size="11" text-anchor="start">water vapour → condenser</text>
+  <!-- M-201 mill -->
+  <path d="M1340,600 H1388" class="p" data-s="16"/>
+  <rect x="1390" y="578" width="60" height="44" class="eq"/>
+  <path d="M1400,612 L1410,588 L1420,612 L1430,588 L1440,612" stroke="#222" stroke-width="1.4" fill="none"/>
+  <text x="1420" y="645" class="tag">M-201</text>
+  <text x="1420" y="661" class="nm">Mill / sieve</text>
+  <!-- 16 product -->
+  <path d="M1450,600 H1530" class="p" data-s="16"/>
+  <rect x="1479" y="591" width="22" height="18" rx="4" fill="#222"/><text x="1490" y="604" class="sn">16</text>
+  <text x="1540" y="590" class="lab" text-anchor="end" font-weight="bold">Paracetamol</text>
+  <text x="1540" y="625" class="lab" text-anchor="end">≈ 382 kg/batch</text>
+
+  <path class="loop" data-s="R" d="M340,290 a30,50 0 1,0 60,0 a30,50 0 1,0 -60,0" fill="none"/><path class="loop" data-s="Rc" d="M340,290 a30,50 0 1,0 60,0 a30,50 0 1,0 -60,0" fill="none"/><path class="loop" data-s="TL" d="M254,610 a18,45 0 1,0 36,0 a18,45 0 1,0 -36,0" fill="none"/><path class="loop" data-s="CL" d="M757,625 a28,45 0 1,0 56,0 a28,45 0 1,0 -56,0" fill="none"/><g id="flowlayer"></g>
+  <!-- legend -->
+  <g transform="translate(1110,40)">
+    <rect x="0" y="0" width="420" height="150" rx="8" fill="#fafafa" stroke="#ccc"/>
+    <path d="M15,24 H70" class="p"/><text x="80" y="28" class="lab">process stream</text>
+    <rect x="239" y="15" width="22" height="18" rx="4" fill="#222"/><text x="250" y="28" class="sn">4</text><text x="268" y="28" class="lab">stream no. (see table)</text>
+    <path d="M15,52 H70" class="cw"/><text x="80" y="56" class="lab">cooling / chilled water</text>
+    <path d="M15,80 H70" class="hw"/><text x="80" y="84" class="lab">heating water</text>
+    <path d="M15,108 H70" class="sig" style="stroke-width:1.6"/><text x="80" y="112" class="lab">control signal</text>
+    <circle cx="265" cy="100" r="15" class="ins"/><text x="265" y="97" class="it">TIC</text><text x="265" y="108" class="it">101</text>
+    <text x="288" y="98" class="lab" font-size="11">temperature controller</text>
+    <text x="288" y="112" class="lab" font-size="11">(FIC = flow controller)</text>
+    <text x="15" y="138" class="lab" font-size="11">Blue outline = cooling jacket; orange = heating jacket</text>
+  </g>
+</svg>

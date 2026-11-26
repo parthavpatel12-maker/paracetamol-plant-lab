@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Paracetamol Plant Study</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>body{max-width:960px!important;color:#132e25;margin:auto;padding:24px;font:17px/1.55 system-ui}img{max-width:100%}table{display:block;overflow:auto;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:8px;text-align:left}a{color:#006147}</style>
+</head>
+<body>
+<p>A MATLAB simulation of one production batch</p>
+<h1
+id="how-a-plant-makes-paracetamol-powder-and-why-cooling-matters">How a
+plant makes paracetamol powder, and why cooling matters</h1>
+<p>Two chemicals react in a hot tank to make paracetamol, the medicine
+in pain and fever tablets. The tank has to be cooled so the reaction
+stays under control, and later the product is cooled again so it forms
+good crystals. This project uses MATLAB to work out how to do both.</p>
+<p>Parthav Patel · Chemical Engineering, University of Illinois Chicago
+· November 2026</p>
+<h3 id="process-facts">Process Facts</h3>
+<p>One batch</p>
+<p>Dry paracetamol made<strong>382 kg</strong></p>
+<p>Share of the theoretical amount recovered<strong>91.9 %</strong></p>
+<p>Batches per year (estimate)<strong>990</strong></p>
+<p>Plant output (estimate)<strong>378 t/yr</strong></p>
+<p>Reactor R-101</p>
+<p>Heat released by the reaction<strong>219 MJ</strong></p>
+<p>Worst case if cooling and the pump both stop<strong>97.2
+°C</strong></p>
+<p>Crystallizer CR-201</p>
+<p>Tiny crystals (fines), crash cooling<strong>21.9 %</strong></p>
+<p>Fines, MATLAB-optimized cooling<strong>0.60 %</strong></p>
+<p><strong>Warning:</strong> adding all the acetic anhydride at once
+drives the model batch to about 122 °C, above the 100 °C boiling
+reference. See Part A.</p>
+<p><a href="#start">In one minute</a> · <a href="#chem">The
+chemistry</a><a href="#batch">One batch</a><a href="#plant">The
+plant</a><a href="#reactor">A · Reactor</a><a href="#cryst">B ·
+Crystallizer</a><a href="#balance">C · Mass &amp; energy</a><a
+href="#limits">What it does not predict</a><a
+href="#appendix">Appendix</a><a href="#sources">Works cited</a></p>
+<h2 id="start">The project in one minute</h2>
+<p><strong>Paracetamol and acetaminophen are two names for the same
+medicine.</strong> It is the ingredient in a tablet that relieves pain
+and lowers fever. This project follows how a plant could make that
+ingredient as a dry powder. Pressing it into tablets is a later step and
+is not covered here.</p>
+<p>Two starting chemicals react in a tank to form paracetamol. As they
+react, they give off heat. If we add the second chemical too quickly,
+the tank heats up faster than its cooling jacket can carry the heat
+away. <strong>My first question: how slowly should we add
+it?</strong></p>
+<p>Later, we dissolve the crude product in warm water and cool it again.
+This time cooling has a different job: it makes the dissolved
+paracetamol come out as solid crystals that we can separate and dry.
+<strong>My second question: how should we cool the liquid so we get
+fewer tiny particles?</strong></p>
+<p>I used MATLAB, a programming tool engineers use for calculations, to
+compare different ways of running the same batch. The model predicts
+about <strong>382 kg of dry paracetamol per batch</strong>.</p>
+<h3 id="cooling-job-1-in-the-reactor">Cooling job 1 · in the
+reactor</h3>
+<p>Purpose: <strong>safety</strong>. Carry away the reaction’s heat so
+the tank stays at 90 °C and never boils. Tool: the reactor’s cooling
+jacket, plus adding the second chemical slowly.</p>
+<h3 id="cooling-job-2-in-the-crystallizer">Cooling job 2 · in the
+crystallizer</h3>
+<p>Purpose: <strong>product quality</strong>. Lower the temperature step
+by step so paracetamol grows onto existing crystals instead of forming
+dust-like specks. Tool: a cooling recipe that MATLAB optimizes.</p>
+<h3 id="words-you-will-see">Words you will see</h3>
+<p><strong>Batch:</strong> one production run, from loading the tank to
+bagging the powder.</p>
+<p><strong>Jacket:</strong> a hollow outer wall around a tank; water
+flowing through it heats or cools the contents.</p>
+<p><strong>Dosing:</strong> pumping a chemical in slowly instead of all
+at once.</p>
+<p><strong>Accumulation:</strong> chemical that has been added but has
+not reacted yet. It is stored-up heat.</p>
+<p><strong>Supersaturated:</strong> holding more dissolved paracetamol
+than the water can normally hold. This is what makes crystals grow.</p>
+<p><strong>Seeds and fines:</strong> seeds are small crystals we add on
+purpose to grow on; fines are unwanted tiny new crystals.</p>
+<h2 id="chem">The chemistry on one page</h2>
+<figure>
+<img src="diagrams/chemistry.svg"
+alt="Reaction drawing: p-aminophenol plus acetic anhydride gives paracetamol plus acetic acid. The ring, OH and nitrogen kept from p-aminophenol are green; the acetyl group added from acetic anhydride is pink." />
+<figcaption aria-hidden="true">Reaction drawing: p-aminophenol plus
+acetic anhydride gives paracetamol plus acetic acid. The ring, OH and
+nitrogen kept from p-aminophenol are green; the acetyl group added from
+acetic anhydride is pink.</figcaption>
+</figure>
+<p>The reaction. Green: the part paracetamol keeps from p-aminophenol.
+Pink: the acetyl group that acetic anhydride adds. Grey: the other half
+of the acetic anhydride, which leaves as acetic acid.</p>
+<p><strong>p-aminophenol + acetic anhydride → paracetamol (the product
+we want) + acetic acid (also formed)</strong></p>
+<p><strong>What do we start with?</strong>
+<strong>p-Aminophenol</strong> (PAP) supplies most of the final drug:
+the six-carbon ring, the OH group and the nitrogen. <strong>Acetic
+anhydride</strong> (Ac₂O) supplies one small piece called an
+<strong>acetyl group</strong> (–C(=O)–CH₃).</p>
+<p><strong>What actually changes?</strong> Only the bottom of the
+molecule. The –NH₂ group of p-aminophenol becomes –NH–C(=O)–CH₃.
+Everything else stays the same, which is why the green part is identical
+on both sides of the arrow.</p>
+<p><strong>Where does the acid come from?</strong> Acetic anhydride is
+two acetyl pieces joined by an oxygen. One piece goes onto the drug; the
+other leaves as <strong>acetic acid</strong>, the acid in vinegar.</p>
+<p><strong>Why water, and why both heating and cooling?</strong> Water
+is the liquid the reaction runs in. The plant first
+<strong>heats</strong> the mixture to 90 °C so the reaction is fast
+enough. Once acetic anhydride starts flowing in, the reaction makes its
+own heat, so the jacket switches to <strong>cooling</strong>. Same tank,
+two jobs at different times.</p>
+<p><strong>What is one batch?</strong> Load <strong>300 kg of
+p-aminophenol and 900 kg of water</strong>, heat to 90 °C, then pump in
+about <strong>309 kg of acetic anhydride over 90 minutes</strong> (pump
+P-101 on the flow diagram). Nothing else is added during the
+reaction.</p>
+<h2 id="batch">Follow one batch from raw materials to powder</h2>
+<p>The numbers below are kilograms of paracetamol moving through the
+plant in one batch, taken straight from the MATLAB mass balance.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What to picture</th>
+<th>What the numbers show</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>1 · Make the drug</strong></td>
+<td>Two chemicals react in a stirred, jacketed tank. Part of the second
+chemical becomes part of the drug molecule.</td>
+<td>300 kg of p-aminophenol can make at most <strong>416 kg</strong> of
+paracetamol; the model forms <strong>415 kg</strong>. The product weighs
+more than the first ingredient because it gains the acetyl group.</td>
+</tr>
+<tr class="even">
+<td><strong>2 · Collect wet crystals</strong></td>
+<td>The tank is cooled to 20 °C. Solid crystals appear in the liquid,
+and a centrifuge spins the solids out.</td>
+<td><strong>404.1 kg</strong> of paracetamol goes forward in the wet
+solids; <strong>10.9 kg</strong> stays dissolved in the liquid that is
+spun off (mother liquor 1).</td>
+</tr>
+<tr class="odd">
+<td><strong>3–4 · Dissolve, clean, grow crystals again</strong></td>
+<td>The wet solids are dissolved in warm water, cleaned with carbon,
+then cooled slowly. Liquid saved from the previous batch is added back,
+carrying dissolved paracetamol with it.</td>
+<td>The crystallizer holds <strong>603.3 kg</strong> of paracetamol:
+<strong>404.1 kg</strong> from the crude solids plus <strong>199.2
+kg</strong> returned in the recycle. Nothing is created; the extra is
+carried round the loop.</td>
+</tr>
+<tr class="even">
+<td><strong>5 · Separate and dry</strong></td>
+<td>A second centrifuge collects the crystals with some trapped liquid.
+The dryer evaporates the liquid.</td>
+<td><strong>424.6 kg wet cake − 42.6 kg evaporated = 382.0 kg dry
+product.</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>These are per-batch figures once the plant is running
+steadily, with the recycle already established.</strong> The very first
+batch has no recycled liquid to start with, so its numbers would differ.
+The crystallizer needs about <strong>17.5 t of water in total</strong>
+per batch, but only <strong>1.76 t is fresh water</strong>;
+<strong>15.75 t comes back</strong> in the recycle and 36 kg arrives
+inside the crude cake.</p>
+<h2 id="plant">The whole plant</h2>
+<p>Each block below is one physical action. Notice that the plant makes
+crystals <strong>twice</strong>. The first time (block 2) simply
+collects the crude product out of the reaction liquid. The second time
+(block 4) gives the plant another chance to clean the product and to
+control the crystal size, which matters for filtering, drying and
+handling the powder.</p>
+<figure>
+<img src="diagrams/bfd.svg"
+alt="Block flow diagram: raw materials, make the drug in R-101, collect wet crystals, dissolve and clean, grow crystals again in CR-201, separate and dry; side streams for mother liquors, carbon, purge and water vapour." />
+<figcaption aria-hidden="true">Block flow diagram: raw materials, make
+the drug in R-101, collect wet crystals, dissolve and clean, grow
+crystals again in CR-201, separate and dry; side streams for mother
+liquors, carbon, purge and water vapour.</figcaption>
+</figure>
+<p>Block flow diagram (BFD). <a href="diagrams/bfd.svg">Open full
+size</a></p>
+<h3 id="the-detailed-process-flow-diagram-and-how-to-read-it">The
+detailed process flow diagram, and how to read it</h3>
+<p>The process flow diagram (PFD) shows each piece of equipment with its
+tag (R-101 is the reactor, CR-201 the crystallizer), each numbered
+stream, and the two temperature controllers this study designs:
+<strong>TIC-101</strong> holds the reactor at 90 °C, and
+<strong>TIC-201</strong> makes the crystallizer follow its cooling
+recipe.</p>
+<p><strong>Try one route:</strong> start at stream <strong>14</strong>
+on the right. Follow the wet crystals into dryer <strong>D-201</strong>.
+Stream <strong>15</strong> carries the evaporated liquid away (42.6 kg)
+and stream <strong>16</strong> carries the dry product out (382.0 kg):
+424.6 − 42.6 = 382.0. Every other stream can be traced the same way
+using the stream table in the appendix.</p>
+<figure>
+<img src="diagrams/pfd.svg"
+alt="Process flow diagram with tagged equipment R-101, F-101, T-201, F-202, CR-201, F-201, TK-203, D-201, M-201, streams 1 to 16, and temperature control loops TIC-101 and TIC-201." />
+<figcaption aria-hidden="true">Process flow diagram with tagged
+equipment R-101, F-101, T-201, F-202, CR-201, F-201, TK-203, D-201,
+M-201, streams 1 to 16, and temperature control loops TIC-101 and
+TIC-201.</figcaption>
+</figure>
+<p>Process flow diagram (PFD). Section 100 makes crude paracetamol;
+Section 200 purifies and finishes it. <a href="diagrams/pfd.svg">Open
+full size</a></p>
+<h2 id="reactor">Part A · Keeping the reaction under control</h2>
+<p>Reactor R-101 is a 2.0 m³ glass-lined tank with a water jacket. A
+temperature controller opens a cooling-water valve when the batch runs
+hot and a hot-water valve when it runs cold.</p>
+<h3 id="what-matlab-actually-does-here">What MATLAB actually does
+here</h3>
+<p>For a proposed dosing time, the program steps through the batch a few
+seconds at a time. At each step it works out how much starting chemical
+is left, how much heat the reaction releases, how much heat the jacket
+carries away, and how the tank temperature changes. Repeating that
+across the whole batch gives the temperature curve. Changing the dosing
+time and running again shows which recipes are safe.</p>
+<p><strong>The one equation that matters, in words:</strong> if heat is
+produced faster than it leaves, the tank warms up; if it leaves faster
+than it is produced, the tank cools down. The model is this sentence
+written for every second of the batch.</p>
+<p><strong>80 kJ</strong>heat per mole of paracetamol made</p>
+<p><strong>×2 per 5.3 °C</strong>reaction speed vs temperature</p>
+<p><strong>219 MJ</strong>heat to remove per batch</p>
+<p><strong>50 kW</strong>peak jacket cooling, chosen recipe</p>
+<figure>
+<img src="figures/fig01_arrhenius_fit.png"
+alt="Arrhenius plot: rate constant versus temperature on a log scale, three measured points and fitted line." />
+<figcaption aria-hidden="true">Arrhenius plot: rate constant versus
+temperature on a log scale, three measured points and fitted
+line.</figcaption>
+</figure>
+<p>Question 1</p>
+<h3 id="how-fast-is-the-reaction-at-any-temperature">How fast is the
+reaction at any temperature?</h3>
+<p>Hotter means faster. Every 5.3 °C warmer, the reaction runs twice as
+fast. That helps productivity, but it also means a batch that starts to
+warm up can speed itself up.</p>
+<p>The paper measured the rate constant <em>k</em> at 86, 90 and 108 °C.
+A straight-line fit of ln <em>k</em> against 1/<em>T</em> (the Arrhenius
+law) gives Ea = 144 kJ/mol (R² = 0.992), matching the 143.9 kJ/mol
+reported. The grey band is the measured range.</p>
+<figure>
+<img src="figures/fig02_dosing_time_vs_temperature.png"
+alt="Reactor temperature over time for six dosing times; all-at-once peaks near 122 C; the chosen 90-minute curve stays near 90 C." />
+<figcaption aria-hidden="true">Reactor temperature over time for six
+dosing times; all-at-once peaks near 122 C; the chosen 90-minute curve
+stays near 90 C.</figcaption>
+</figure>
+<p>Question 2</p>
+<h3 id="can-we-just-pour-the-acetic-anhydride-in">Can we just pour the
+acetic anhydride in?</h3>
+<p>No. Poured in at once, heat comes out faster than the jacket can
+remove it, and the model predicts about 122 °C, above the 100 °C boiling
+reference. Spread over 60 minutes or more, the jacket keeps the tank
+near 90 °C. The thick blue line is the chosen 90-minute recipe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Dosing time</th>
+<th>Peak T, °C</th>
+<th>Worst case, °C</th>
+<th>99% reacted after</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>All at once</td>
+<td>122.4</td>
+<td>129.3</td>
+<td>4 min</td>
+</tr>
+<tr class="even">
+<td>15 min</td>
+<td>108.1</td>
+<td>113.4</td>
+<td>30 min</td>
+</tr>
+<tr class="odd">
+<td>30 min</td>
+<td>96.6</td>
+<td>100.2</td>
+<td>106 min</td>
+</tr>
+<tr class="even">
+<td>60 min</td>
+<td>92.5</td>
+<td>98.6</td>
+<td>123 min</td>
+</tr>
+<tr class="odd">
+<td><strong>90 min (chosen)</strong></td>
+<td><strong>91.5</strong></td>
+<td><strong>97.2</strong></td>
+<td><strong>147 min</strong></td>
+</tr>
+<tr class="even">
+<td>120 min</td>
+<td>91.1</td>
+<td>96.4</td>
+<td>173 min</td>
+</tr>
+</tbody>
+</table>
+<p>“Worst case” is the MTSR estimate: the temperature reached if cooling
+and the dosing pump both stopped at the most dangerous moment. Crossing
+100 °C flags a case of concern; predicting what happens once the liquid
+boils (pressure, spilling) would need a further model.</p>
+<h3 id="why-90-minutes-a-trade-off-not-a-magic-number">Why 90 minutes? A
+trade-off, not a magic number</h3>
+<p>At <strong>60 minutes</strong> of dosing the worst-case temperature
+is <strong>98.6 °C</strong> and the batch is 99% reacted after
+<strong>123 min</strong>. At <strong>90 minutes</strong> those become
+<strong>97.2 °C</strong> and <strong>147 min</strong>. Stretching to
+<strong>120 minutes</strong> lowers the worst case by only another
+<strong>0.8 °C</strong> while adding <strong>26 minutes</strong>. I
+chose 90 minutes as the point where extra time stops buying much extra
+safety margin.</p>
+<p>Two different moments are easy to confuse: <strong>the pump stops at
+90 minutes</strong>, but the reaction only reaches 99% completion at
+<strong>147 minutes</strong>, 57 minutes later, because the last of the
+chemicals reacts slowly.</p>
+<figure>
+<img src="figures/fig03_base_case_reactor.png"
+alt="Three panels for the chosen recipe: tank and jacket temperatures with worst-case line, heat released versus removed, and chemical waiting to react; a dotted line marks when the pump stops." />
+<figcaption aria-hidden="true">Three panels for the chosen recipe: tank
+and jacket temperatures with worst-case line, heat released versus
+removed, and chemical waiting to react; a dotted line marks when the
+pump stops.</figcaption>
+</figure>
+<p>The chosen recipe</p>
+<h3 id="minute-dosing-at-90-c-minute-by-minute">90-minute dosing at 90
+°C, minute by minute</h3>
+<p><strong>(a) How hot is the tank?</strong> It stays within 1.5 °C of
+90 °C while the jacket water drops to about 65–75 °C to soak up heat.
+<strong>(b) Is the jacket keeping up?</strong> Yes: heat out tracks heat
+in. <strong>(c) How much chemical is waiting to react?</strong> At most
+about 16%, peaking shortly before the pump stops (dotted line). The
+dashed worst-case line peaks at 97.2 °C, below the boiling
+reference.</p>
+<p>Peak reactor temperature 91.5 °C, peak jacket duty 50 kW, peak
+cooling-water flow 0.47 kg/s (valve limit 4 kg/s), total heat 219
+MJ.</p>
+<figure>
+<img src="figures/fig04_cooling_failure_test.png"
+alt="Failure test: with 90-minute dosing the temperature rises to about 96 C after cooling and pump stop; with 15-minute dosing it rises to about 113 C." />
+<figcaption aria-hidden="true">Failure test: with 90-minute dosing the
+temperature rises to about 96 C after cooling and pump stop; with
+15-minute dosing it rises to about 113 C.</figcaption>
+</figure>
+<p>Question 3</p>
+<h3 id="what-if-the-cooling-water-fails">What if the cooling water
+fails?</h3>
+<p>In the model I switched off the cooling <strong>and</strong> stopped
+the dosing pump at the most dangerous moment. With the chosen recipe the
+simulated tank peaks at <strong>94.1 °C</strong>, below the boiling
+reference. With fast 15-minute dosing it climbs to about <strong>113.3
+°C</strong>.</p>
+<p>Two numbers, two methods: <strong>97.2 °C</strong> is the quick
+worst-case estimate (MTSR = T + unreacted chemical × heat of reaction ÷
+(mass × heat capacity), including any surplus anhydride reacting with
+water). <strong>94.1 °C</strong> is the full simulation of the failure.
+The simulation stays below the estimate because the estimate is
+deliberately conservative: it also counts surplus anhydride reacting
+with water, which the reactor simulation leaves out. For the 15-minute
+case, where that surplus does not matter, the two agree (113.3 vs 113.4
+°C).</p>
+<figure>
+<img src="figures/fig05_safety_map.png"
+alt="Contour map of worst-case temperature over reaction temperature and dosing time, with the safe window marked." />
+<figcaption aria-hidden="true">Contour map of worst-case temperature
+over reaction temperature and dosing time, with the safe window
+marked.</figcaption>
+</figure>
+<p>Question 4</p>
+<h3 id="which-temperature-and-dosing-time-are-safe-and-still-fast">Which
+temperature and dosing time are safe and still fast?</h3>
+<p>I ran 42 batches in MATLAB (7 temperatures × 6 dosing times). Left of
+the black line, a cooling failure would push the batch past the boiling
+reference. Below the blue dashed line, the batch is too slow. The star
+is the chosen recipe.</p>
+<p>Colder is not automatically safer: at 80 °C more anhydride piles up
+unreacted, so the worst case barely improves while the batch gets much
+slower. Kinetic data cover 86–108 °C, so the 80–85 °C rows are an
+extrapolation.</p>
+<figure>
+<img src="figures/fig06_crude_cooldown.png"
+alt="Reactor cool-down from 90 to 20 C using cooling water then chilled water." />
+<figcaption aria-hidden="true">Reactor cool-down from 90 to 20 C using
+cooling water then chilled water.</figcaption>
+</figure>
+<p>Question 5</p>
+<h3 id="how-long-to-cool-the-batch-so-crude-crystals-form">How long to
+cool the batch so crude crystals form?</h3>
+<p>About 117 minutes: plant cooling water takes it from 90 to 40 °C,
+then chilled water to 20 °C. At 20 °C most of the paracetamol has come
+out of solution, ready for centrifuge F-101.</p>
+<p>Same jacket model with the valve fully open. Not included in this
+curve: the heat released as crystals form, and 16 MJ from the leftover
+anhydride reacting with water (counted in Part C), so the real cool-down
+is a little longer.</p>
+<h2 id="cryst">Part B · Growing better crystals</h2>
+<p>The crude paracetamol is dissolved in water at 50 °C, cleaned with
+activated carbon, and cooled in crystallizer CR-201 to 20 °C:
+<strong>180 minutes of cooling, then a 30-minute hold</strong> at 20 °C
+so the last dissolved paracetamol can come out. We add a pinch of seed
+crystals (0.5% of the expected crop, about 50 µm) for the paracetamol to
+grow on. Every recipe below has the same start, end and batch time; only
+<em>how</em> we cool changes.</p>
+<p><strong>34.4 g/kg</strong>dissolves at 50 °C</p>
+<p><strong>12.6 g/kg</strong>dissolves at 20 °C</p>
+<p><strong>63 %</strong>can crystallize in one pass</p>
+<p><strong>0.12 °C/min</strong>fastest the jacket can cool near 20
+°C</p>
+<figure>
+<img src="figures/fig07_solubility_and_paths.png"
+alt="Solubility curve of paracetamol in water from 20 to 50 C with three crystallization paths above it." />
+<figcaption aria-hidden="true">Solubility curve of paracetamol in water
+from 20 to 50 C with three crystallization paths above it.</figcaption>
+</figure>
+<p>Question 6</p>
+<h3 id="why-does-cooling-make-crystals">Why does cooling make
+crystals?</h3>
+<p>Like sugar in hot tea, warm water holds more. At 50 °C, 1 kg of water
+holds about <strong>34.4 g</strong> of dissolved paracetamol; at 20 °C
+only <strong>12.6 g</strong>. Cool a saturated solution and the
+difference, <strong>21.8 g</strong>, has to come out as crystals: 21.8 ÷
+34.4 ≈ <strong>63%</strong> per pass.</p>
+<p>Do not confuse the two yields. <strong>63%</strong> describes one
+cooling step. <strong>91.9%</strong> is the recovery across the whole
+plant, which is higher because the liquid left after crystallizing is
+recycled to the next batch. Solubility is from the Fujiwara et
+al. (2002) fit, valid 20–50 °C, which is why the crystallizer works
+inside that range.</p>
+<figure>
+<img src="figures/fig08_recipes_time_profiles.png"
+alt="Three panels: real and setpoint temperatures for four recipes, supersaturation, and rate of new crystal formation on a log scale." />
+<figcaption aria-hidden="true">Three panels: real and setpoint
+temperatures for four recipes, supersaturation, and rate of new crystal
+formation on a log scale.</figcaption>
+</figure>
+<p>Question 7</p>
+<h3
+id="what-goes-wrong-when-we-cool-fast-and-can-the-jacket-keep-up">What
+goes wrong when we cool fast, and can the jacket keep up?</h3>
+<p>Crash cooling (jacket valve wide open) cools fastest at the start,
+while the seeds are still tiny and few. Paracetamol piles up in the
+liquid (panel b) and forms brand-new specks (panel c). The optimized
+recipe cools gently while the seeds are small and faster once they are
+big enough to take up the extra.</p>
+<p><strong>New in this version:</strong> the model now limits how fast
+the jacket can cool (0.49 °C/min at 50 °C, falling to 0.12 °C/min near
+20 °C, from U = 500 W/m²K, 30 m² and 5 °C chilled water). Dashed lines
+are the recipe setpoints; solid lines are what the tank actually does.
+The textbook cubic recipe asks for cooling the jacket cannot deliver at
+the end, so it lags by up to 6.2 °C and finishes at 21.2 °C, which costs
+yield.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Recipe</th>
+<th>Size, µm</th>
+<th>Fines %</th>
+<th>Yield %</th>
+<th>End, °C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Crash cool (jacket open)</td>
+<td>255</td>
+<td>21.91</td>
+<td>99.9</td>
+<td>20.0</td>
+</tr>
+<tr class="even">
+<td>Linear</td>
+<td>294</td>
+<td>4.75</td>
+<td>99.0</td>
+<td>20.0</td>
+</tr>
+<tr class="odd">
+<td>Cubic (textbook)</td>
+<td>294</td>
+<td>1.86</td>
+<td>93.5</td>
+<td>21.2</td>
+</tr>
+<tr class="even">
+<td>Optimized (fminsearch)</td>
+<td>301</td>
+<td>0.60</td>
+<td>98.0</td>
+<td>20.0</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/fig09_crystal_size_distribution.png"
+alt="Crystal size distribution by mass for crash, linear and optimized cooling; crash cooling shows a second small-size hump." />
+<figcaption aria-hidden="true">Crystal size distribution by mass for
+crash, linear and optimized cooling; crash cooling shows a second
+small-size hump.</figcaption>
+</figure>
+<p>Result</p>
+<h3 id="one-clean-peak-instead-of-two">One clean peak instead of
+two</h3>
+<p>Each curve shows what share of the product falls at each size;
+further right means bigger crystals. Crash cooling has a second hump of
+small crystals: the fines. The optimized recipe gives one tight peak
+near <strong>301 µm (0.30 mm)</strong>, about the thickness of three
+sheets of paper.</p>
+<p><strong>How fines are counted:</strong> the code tracks the seeds we
+add and any brand-new crystals separately. Fines = the share of the
+final crystal <strong>mass</strong> that grew on new crystals instead of
+on the seeds, measured at the end of the 30-minute hold. Crash cooling:
+21.9%; optimized: 0.60%.</p>
+<h3 id="what-the-optimized-recipe-looks-like">What the optimized recipe
+looks like</h3>
+<p>MATLAB’s optimizer (fminsearch) tried many recipes and kept the one
+with the fewest fines. Look at what the tank actually does. In the
+<strong>first 72 minutes</strong> it cools only <strong>3.1 °C</strong>.
+In the <strong>next 72 minutes</strong> it cools <strong>17.0
+°C</strong>. Early on, the few small seeds have little surface for
+paracetamol to land on, so cooling must be gentle; later the crystals
+are large and can take up paracetamol quickly.</p>
+<p>The setpoint is a model-selected target. From about minute 144 it
+asks for 20 °C, which in practice means “cool as fast as the jacket
+can”; the tank lags the setpoint by up to 9.9 °C and reaches 20 °C
+during the 30-minute hold. Because the jacket limit is in the model,
+this recipe is one the vessel can actually follow.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time, min</th>
+<th>Setpoint, °C</th>
+<th>Tank reaches, °C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>50.0</td>
+<td>50.0</td>
+</tr>
+<tr class="even">
+<td>36</td>
+<td>47.4</td>
+<td>47.5</td>
+</tr>
+<tr class="odd">
+<td>72</td>
+<td>46.9</td>
+<td>46.9</td>
+</tr>
+<tr class="even">
+<td>108</td>
+<td>40.5</td>
+<td>40.9</td>
+</tr>
+<tr class="odd">
+<td>144</td>
+<td>20.0</td>
+<td>29.9</td>
+</tr>
+<tr class="even">
+<td>180</td>
+<td>20.0</td>
+<td>22.8</td>
+</tr>
+<tr class="odd">
+<td>210</td>
+<td>20.0</td>
+<td>20.0</td>
+</tr>
+</tbody>
+</table>
+<figure>
+<img src="figures/fig10_batch_time_tradeoff.png"
+alt="Fines versus cooling time for four recipes." />
+<figcaption aria-hidden="true">Fines versus cooling time for four
+recipes.</figcaption>
+</figure>
+<p>Question 8</p>
+<h3 id="can-the-batch-be-shorter">Can the batch be shorter?</h3>
+<p>With an optimized recipe, a <strong>2-hour</strong> cooling gives
+fewer fines (5.9%) than a 3-hour crash cool (21.9%). Shorter batches
+mean more batches per week from the same vessel.</p>
+<p>Each optimized point is a separate fminsearch run (5 straight-line
+segments; objective: fewest fines, a small reward for size, and a
+penalty if the yield falls below 98% of what can crystallize). Times
+exclude the 30-minute hold. At 2 hours the cubic recipe shows 5.3% fines
+only because the jacket cannot finish its cooling in time: it recovers
+88% of the crop, against 98% for the optimized recipe.</p>
+<figure>
+<img src="figures/fig11_seed_loading_tradeoff.png"
+alt="Two panels: mean crystal size and fines versus seed loading." />
+<figcaption aria-hidden="true">Two panels: mean crystal size and fines
+versus seed loading.</figcaption>
+</figure>
+<p>Question 9</p>
+<h3 id="how-much-seed-should-we-add">How much seed should we add?</h3>
+<p>More seed means more crystals sharing the same paracetamol, so each
+ends up smaller, but fewer fines form. Less seed gives bigger crystals
+but more fines. I chose 0.5% as the middle ground.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Seed, % of crop</th>
+<th>Mean size, µm</th>
+<th>Fines, %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.2</td>
+<td>388</td>
+<td>7.33</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td>301</td>
+<td>0.60</td>
+</tr>
+<tr class="odd">
+<td>1.0</td>
+<td>241</td>
+<td>0.07</td>
+</tr>
+<tr class="even">
+<td>2.0</td>
+<td>193</td>
+<td>0.01</td>
+</tr>
+</tbody>
+</table>
+<h2 id="balance">Part C · Where every kilogram and every megajoule
+goes</h2>
+<figure>
+<img src="figures/fig12_paracetamol_balance.png"
+alt="Horizontal bars showing paracetamol product and losses per batch." />
+<figcaption aria-hidden="true">Horizontal bars showing paracetamol
+product and losses per batch.</figcaption>
+</figure>
+<p>300 kg of p-aminophenol could make 416 kg of paracetamol. A little
+stays dissolved in mother liquor 1, a little leaves with the purge from
+the recycle loop, and a tiny amount never reacts.</p>
+<h3 id="how-many-batches-a-year">How many batches a year?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Time, min</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R-101: charge and heat to 90 °C</td>
+<td>60</td>
+</tr>
+<tr class="even">
+<td>R-101: dose and react to 99%</td>
+<td>147</td>
+</tr>
+<tr class="odd">
+<td>R-101: cool to 20 °C</td>
+<td>117</td>
+</tr>
+<tr class="even">
+<td>R-101: empty through centrifuge</td>
+<td>45</td>
+</tr>
+<tr class="odd">
+<td><strong>R-101 cycle</strong></td>
+<td><strong>369</strong></td>
+</tr>
+<tr class="even">
+<td>CR-201: dissolve, filter, fill</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td>CR-201: cool + hold</td>
+<td>210</td>
+</tr>
+<tr class="even">
+<td>CR-201: empty through centrifuge</td>
+<td>60</td>
+</tr>
+<tr class="odd">
+<td><strong>CR-201 cycle</strong></td>
+<td><strong>330</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The slower vessel sets the pace: one batch every 8 hours fits (3
+would fit in 24 h at most). At 3 batches a day for 330 days that is
+<strong>990 batches</strong>, or about <strong>378 t/yr</strong>. Both
+are estimates: they assume no downtime, cleaning or quality holds.</p>
+<h3 id="key-numbers-per-batch">Key numbers per batch</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>p-Aminophenol per batch</td>
+<td>300 kg</td>
+</tr>
+<tr class="even">
+<td>Acetic anhydride per batch</td>
+<td>309 kg</td>
+</tr>
+<tr class="odd">
+<td>Paracetamol formed in reactor</td>
+<td>415 kg</td>
+</tr>
+<tr class="even">
+<td>Crude paracetamol to purification</td>
+<td>404 kg</td>
+</tr>
+<tr class="odd">
+<td>Dry product per batch</td>
+<td>382 kg</td>
+</tr>
+<tr class="even">
+<td>Overall yield</td>
+<td>91.9 %</td>
+</tr>
+<tr class="odd">
+<td>Annual output (estimate)</td>
+<td>378 t/yr</td>
+</tr>
+<tr class="even">
+<td>Total water in crystallizer</td>
+<td>17,544 kg</td>
+</tr>
+<tr class="odd">
+<td>Crystallizer vessel size</td>
+<td>21.4 m³</td>
+</tr>
+<tr class="even">
+<td>Reaction heat removed</td>
+<td>219 MJ</td>
+</tr>
+<tr class="odd">
+<td>Crude cool-down duty</td>
+<td>375 MJ</td>
+</tr>
+<tr class="even">
+<td>Dissolver heating duty</td>
+<td>2,264 MJ</td>
+</tr>
+<tr class="odd">
+<td>Crystallizer cooling duty</td>
+<td>2,261 MJ</td>
+</tr>
+<tr class="even">
+<td>Dryer duty</td>
+<td>102 MJ</td>
+</tr>
+<tr class="odd">
+<td>p-Aminophenol used</td>
+<td>0.79 kg/kg product</td>
+</tr>
+<tr class="even">
+<td>Acetic anhydride used</td>
+<td>0.81 kg/kg product</td>
+</tr>
+<tr class="odd">
+<td>Fresh water to crystallizer</td>
+<td>1,756 kg</td>
+</tr>
+<tr class="even">
+<td>Recycled water to crystallizer</td>
+<td>15,751 kg</td>
+</tr>
+<tr class="odd">
+<td>Heat from leftover anhydride + water</td>
+<td>16.3 MJ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A surprise from the energy balance:</strong> heating the
+dissolver (2,264 MJ) and cooling the crystallizer (2,261 MJ) each move
+about ten times more heat than the reaction itself (219 MJ). A heat
+exchanger between the hot and cold streams would be the first energy
+saving to study.</p>
+<p><strong>How the leftover acetic anhydride is handled.</strong> The
+recipe uses 10% more acetic anhydride than needed. The reactor’s
+temperature model includes only the main reaction. The leftover
+anhydride is assumed to react with water during the hold and cool-down
+(Ac₂O + H₂O → 2 acetic acid). That assumption is applied in three
+places: the stream table (no anhydride leaves the reactor, and there is
+extra acetic acid), the cool-down energy duty (+16 MJ), and the
+worst-case MTSR estimate (any anhydride in excess of p-aminophenol is
+counted as reacting with water). It is not in the reactor temperature
+curve; it would add at most about 3 °C if it all happened at once.</p>
+<h2 id="limits">What the model predicts, and what it does not</h2>
+<h3 id="it-predicts">It predicts</h3>
+<ul>
+<li>Reactor temperature, heat flows and cooling-water demand for any
+dosing time and temperature.</li>
+<li>How much chemical is waiting to react, and the worst-case
+temperature if cooling and dosing stop.</li>
+<li>Crystal size and the share of fines for any cooling recipe, within
+the jacket’s cooling limit.</li>
+<li>A closed mass balance (every kilogram accounted for) and the main
+heat duties.</li>
+</ul>
+<h3 id="it-does-not-predict-needs-measurements-or-other-models">It does
+not predict (needs measurements or other models)</h3>
+<ul>
+<li>Chemical purity of the product, or how well impurities are removed
+by carbon and crystallization.</li>
+<li>How fast the crystals filter or dry, or how the powder behaves in
+tablets.</li>
+<li>What happens after the boiling reference is crossed (pressure rise,
+foaming, spills).</li>
+</ul>
+<h3 id="main-assumptions-to-keep-in-mind">Main assumptions to keep in
+mind</h3>
+<ul>
+<li>Reaction kinetics come from one lab study at 86–108 °C with a 1:1
+feed; a real plant would measure its own in a reaction calorimeter.</li>
+<li>The heat of reaction (−80 kJ/mol) is calculated from formation
+enthalpies of the pure substances; heats of dissolving and mixing are
+ignored.</li>
+<li>The slurry is treated as one well-mixed liquid; solid p-aminophenol
+dissolving is not modelled.</li>
+<li>Jacket sizes, heat-transfer coefficients and controller tuning are
+typical values, not vendor data.</li>
+<li>Solubility data cover only 20–50 °C; real plants often dissolve
+hotter to use less water.</li>
+<li>Growth and nucleation constants are literature values; breakage,
+clumping and crystal shape are not modelled.</li>
+<li>No cost estimate yet. Next steps: equipment and utility costs, heat
+integration, and an Aspen Plus check of the balance.</li>
+</ul>
+<h2 id="appendix">Technical appendix</h2>
+<h3 id="running-the-code">Running the code</h3>
+<p>Everything on this page comes from one command,
+<code>main_run_all</code>. It runs in MATLAB R2016b or newer with no
+extra toolboxes, and in the free GNU Octave. I ran it in GNU Octave 8.4
+to make every figure; the full run takes about 28 minutes, most of it
+the optimizer. Every input lives in <code>plant_params.m</code>, tagged
+[LIT] (from a paper), [CALC] (calculated) or [ASSUME] (my engineering
+choice), so anyone can change one and re-run.</p>
+<p><code>plant_params.m</code> all inputs, with sources</p>
+<p><code>part1_kinetics_fit.m</code> Arrhenius fit (polyfit)</p>
+<p><code>reactor_odes.m</code>, <code>simulate_reactor.m</code> reactor
+balances, PI control, MTSR</p>
+<p><code>part2_reactor_cooling.m</code> dosing cases, failure test</p>
+<p><code>part3_safety_map.m</code> 42-batch safety map</p>
+<p><code>part4_crude_cooldown.m</code>, <code>simulate_cooldown.m</code>
+jacket cool-down</p>
+<p><code>cryst_odes.m</code>, <code>simulate_cryst.m</code> population
+balance with jacket limit</p>
+<p><code>optimize_profile.m</code> cooling recipe with fminsearch</p>
+<p><code>part5_…</code>, <code>part6_…</code> recipes and trade-offs</p>
+<p><code>part7_mass_energy_balance.m</code> stream table, duties,
+schedule</p>
+<h3 id="equations">Equations</h3>
+<p>Reaction rate r = k(T) · C_PAP · C_Ac2O , k(T) = A · exp(−Ea / RT)
+Reactor energy m·cp·dT/dt = r·V·(−ΔH) − U·A·(T − Tj) − F_dose·cp_Ac2O·(T
+− T_feed) Jacket energy m_j·cp_w·dTj/dt = F_c·cp_w·(T_in − Tj) + U·A·(T
+− Tj) Controller (PI) F_c = Kc·[ (T − T_sp) + (1/τI)·∫(T − T_sp)dt ] (+
+cooling water, − hot water) Worst case MTSR = T + [n_acc·(−ΔH) +
+n_surplus·(−ΔH_hyd)] / (m·cp) Crystal growth G = kg·ΔC^g New crystals B
+= kb·ΔC^b ΔC = C − C_sat(T) Moments dμ0/dt = B , dμj/dt = j·G·μ(j−1) (μ0
+= number, μ3 ∝ volume) Solute balance dC/dt = −ρc·kv·3G·μ2 Mean size L43
+= μ4 / μ3 Crystallizer T dT/dt = max[ (T_set − T)/τ , −U_cr·A_cr·(T −
+T_cool)/(M_w·cp_w) ]</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Units / value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>r, k, A, Ea</td>
+<td>reaction rate, rate constant, pre-exponential factor, activation
+energy</td>
+<td>kmol/(m³·s); m³/(kmol·s); 144 kJ/mol</td>
+</tr>
+<tr class="even">
+<td>C_PAP, C_Ac2O</td>
+<td>concentrations of p-aminophenol and acetic anhydride</td>
+<td>kmol/m³</td>
+</tr>
+<tr class="odd">
+<td>ΔH, ΔH_hyd</td>
+<td>heat of the main reaction; of anhydride + water</td>
+<td>−80 and −58.4 kJ/mol</td>
+</tr>
+<tr class="even">
+<td>m, cp, V</td>
+<td>mass, heat capacity and volume of the reactor contents</td>
+<td>kg; 3.4 kJ/(kg·K); m³</td>
+</tr>
+<tr class="odd">
+<td>U, A, Tj</td>
+<td>jacket heat-transfer coefficient, wetted area, jacket
+temperature</td>
+<td>350 W/(m²·K); up to 6.5 m²; °C</td>
+</tr>
+<tr class="even">
+<td>F_c, Kc, τI</td>
+<td>jacket water flow and PI controller settings</td>
+<td>kg/s; 0.25 (kg/s)/K; 1200 s</td>
+</tr>
+<tr class="odd">
+<td>n_acc, n_surplus</td>
+<td>anhydride that could still react with PAP; anhydride in excess of
+PAP</td>
+<td>kmol</td>
+</tr>
+<tr class="even">
+<td>C, C_sat, ΔC</td>
+<td>dissolved paracetamol, solubility, supersaturation</td>
+<td>kg per m³ of water (= g/kg)</td>
+</tr>
+<tr class="odd">
+<td>G, B</td>
+<td>crystal growth rate; rate of new crystal formation</td>
+<td>µm/s; crystals/(m³·s)</td>
+</tr>
+<tr class="even">
+<td>kg, g, kb, b</td>
+<td>growth and nucleation constants (Nagy et al. 2008)</td>
+<td>6.56×10⁻³, 1.54, 16.034, 6.23</td>
+</tr>
+<tr class="odd">
+<td>μj, L43</td>
+<td>j-th moment of the size distribution; mass-weighted mean size</td>
+<td>µmʲ per m³; µm</td>
+</tr>
+<tr class="even">
+<td>ρc, kv</td>
+<td>crystal density, volume shape factor</td>
+<td>1293 kg/m³; π/6</td>
+</tr>
+<tr class="odd">
+<td>U_cr, A_cr, T_cool, M_w</td>
+<td>crystallizer jacket coefficient, area, coolant temperature, water
+mass</td>
+<td>500 W/(m²·K); 30 m²; 10 °C; 17.5 t</td>
+</tr>
+</tbody>
+</table>
+<p>The “method of moments” makes the crystallizer quick to solve:
+instead of following billions of crystals, MATLAB follows five summary
+numbers (how many crystals, their total length, area, volume, and a
+size-weighted volume), separately for the seeds and for new
+crystals.</p>
+<h3
+id="full-stream-table-kg-per-batch-from-part7_mass_energy_balance.m">Full
+stream table, kg per batch (from
+<code>part7_mass_energy_balance.m</code>)</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Stream</th>
+<th>T, °C</th>
+<th>Paracetamol</th>
+<th>p-Aminophenol</th>
+<th>Ac₂O</th>
+<th>Acetic acid</th>
+<th>Water</th>
+<th>Carbon</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>p-Aminophenol feed</td>
+<td>25</td>
+<td>–</td>
+<td>300.0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>300.0</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Process water</td>
+<td>25</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>900.0</td>
+<td>–</td>
+<td>900.0</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Acetic anhydride (dosed over 90 min)</td>
+<td>25</td>
+<td>–</td>
+<td>–</td>
+<td>308.7</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>308.7</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>R-101 slurry to crude centrifuge</td>
+<td>20</td>
+<td>415.0</td>
+<td>0.4</td>
+<td>–</td>
+<td>198.3</td>
+<td>895.0</td>
+<td>–</td>
+<td>1,508.7</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Mother liquor 1 to acetic acid recovery</td>
+<td>20</td>
+<td>10.9</td>
+<td>0.4</td>
+<td>–</td>
+<td>190.3</td>
+<td>858.7</td>
+<td>–</td>
+<td>1,060.2</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Crude wet cake to dissolver</td>
+<td>20</td>
+<td>404.1</td>
+<td>–</td>
+<td>–</td>
+<td>8.0</td>
+<td>36.3</td>
+<td>–</td>
+<td>448.5</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Fresh make-up water</td>
+<td>25</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>1,756.2</td>
+<td>–</td>
+<td>1,756.2</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Activated carbon</td>
+<td>25</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>4.0</td>
+<td>4.0</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Recycled mother liquor 2</td>
+<td>20</td>
+<td>199.2</td>
+<td>0.1</td>
+<td>–</td>
+<td>70.7</td>
+<td>15,751.1</td>
+<td>–</td>
+<td>16,021.2</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Hot clear solution to CR-201</td>
+<td>50</td>
+<td>603.3</td>
+<td>0.2</td>
+<td>–</td>
+<td>78.8</td>
+<td>17,543.6</td>
+<td>–</td>
+<td>18,225.9</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Spent carbon (to disposal)</td>
+<td>50</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>4.0</td>
+<td>4.0</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Crystal slurry to centrifuge F-201</td>
+<td>20</td>
+<td>603.3</td>
+<td>0.2</td>
+<td>–</td>
+<td>78.8</td>
+<td>17,543.6</td>
+<td>–</td>
+<td>18,225.9</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Mother liquor 2 purge</td>
+<td>20</td>
+<td>22.1</td>
+<td>–</td>
+<td>–</td>
+<td>7.9</td>
+<td>1,750.1</td>
+<td>–</td>
+<td>1,780.1</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Wet product cake to dryer</td>
+<td>20</td>
+<td>382.0</td>
+<td>–</td>
+<td>–</td>
+<td>0.2</td>
+<td>42.4</td>
+<td>–</td>
+<td>424.6</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Dryer vapour (water + trace acetic acid)</td>
+<td>60</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.2</td>
+<td>42.4</td>
+<td>–</td>
+<td>42.6</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Dry paracetamol product</td>
+<td>25</td>
+<td>382.0</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>382.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="engineering-skills-this-project-uses">Engineering skills this
+project uses</h3>
+<p><strong>Reaction engineering:</strong> kinetics fitting, semi-batch
+reactor design</p>
+<p><strong>Process safety:</strong> heat accumulation, MTSR,
+cooling-failure scenarios</p>
+<p><strong>Process control:</strong> split-range PI temperature
+control</p>
+<p><strong>Crystallization:</strong> solubility, seeding, population
+balance, jacket limits</p>
+<p><strong>Optimization:</strong> recipe design with fminsearch,
+trade-off studies</p>
+<p><strong>Process design:</strong> BFD, PFD, stream table, mass and
+energy balance, scheduling</p>
+<h2 id="sources">Works cited</h2>
+<p>“Acetic Anhydride.” <em>NIST Chemistry WebBook</em>, SRD 69, National
+Institute of Standards and Technology,
+webbook.nist.gov/cgi/cbook.cgi?ID=C108247.</p>
+<p>Fujiwara, Mitsuko, et al. “Paracetamol Crystallization Using Laser
+Backscattering and ATR-FTIR Spectroscopy: Metastability, Agglomeration,
+and Control.” <em>Crystal Growth &amp; Design</em>, vol. 2, no. 5, 2002,
+pp. 363–370.</p>
+<p>Granberg, Roger A., and Åke C. Rasmuson. “Solubility of Paracetamol
+in Pure Solvents.” <em>Journal of Chemical &amp; Engineering Data</em>,
+vol. 44, no. 6, 1999, pp. 1391–1395.</p>
+<p>Kurnianto, Rifki Wahyu, et al. “Kinetics Study of Paracetamol
+Production from Para-Aminophenol and Acetic Anhydride.” <em>Jurnal
+Rekayasa Proses</em>, vol. 15, no. 1, 2021, pp. 49–58.</p>
+<p>Laky, Daniel, et al. “Simulation-Optimization Framework for the
+Digital Design of Pharmaceutical Processes Using Pyomo and PharmaPy.”
+<em>Industrial &amp; Engineering Chemistry Research</em>, vol. 61, no.
+43, 2022, pp. 16128–16140.</p>
+<p>Nagy, Zoltan K., et al. “Determination of the Kinetic Parameters for
+the Crystallization of Paracetamol from Water Using Metastable Zone
+Width Experiments.” <em>Industrial &amp; Engineering Chemistry
+Research</em>, 2008, doi:10.1021/ie060637c.</p>
+<p>Picciochi, Ricardo, et al. “Thermochemistry of Paracetamol.”
+<em>Journal of Thermal Analysis and Calorimetry</em>, vol. 100, no. 2,
+2010, pp. 391–401.</p>
+<p>Stoessel, Francis. <em>Thermal Safety of Chemical Processes: Risk
+Assessment and Process Design.</em> Wiley-VCH, 2008.</p>
+<p>Formation enthalpies for p-aminophenol, acetic anhydride and acetic
+acid are standard reference values (NIST / CRC); the paracetamol value
+is from Picciochi et al. The heat of anhydride + water (−58.4 kJ/mol) is
+from the NIST WebBook.</p>
+<p><strong>Parthav Patel</strong> · B.S./M.S. Chemical Engineering,
+University of Illinois Chicago</p>
+<p>Educational study built from published data. Not a validated design
+for a real plant.</p>
+</body>
+</html>
